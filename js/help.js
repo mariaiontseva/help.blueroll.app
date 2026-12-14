@@ -2,7 +2,7 @@
   'use strict';
   var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
 
-  var SMALL_WORDS = {}; 'a an the at to in on of is are am do does i my me we our you your it and or for if how what when can with from by'.split(' ').forEach(function (w) { SMALL_WORDS[w] = 1; });
+  var SMALL_WORDS = {}; 'a an the at to in on of is are am do does i my me we our you your it and or for if how what when can with from by up was were the too there'.split(' ').forEach(function (w) { SMALL_WORDS[w] = 1; });
 
   /* Search: the list of articles is one small file, loaded when the field is first touched. */
   $$('.find').forEach(function (box) {
@@ -13,7 +13,7 @@
     function show() {
       var q = norm(input.value).split(' ').filter(function (w) { return w && (w.length > 1 || /\d/.test(w)) && !SMALL_WORDS[w]; }); at = -1;
       if (!q.length || !list) { hits.classList.remove('on'); return; }
-      var found = list.map(function (a) { var t = norm(a.title).split(' '), all = norm(a.words + ' ' + a.part).split(' '); return { a: a, n: q.reduce(function (n, w) { return n + (has(t, w) ? 3 : has(all, w) ? 1 : /\d/.test(w) ? 0 : -2); }, 0) }; })
+      var found = list.map(function (a) { var t = norm(a.title).split(' '), all = norm(a.words + ' ' + a.part).split(' '); return { a: a, n: q.reduce(function (n, w) { return n + (has(t, w) ? 3 : has(all, w) ? 1 : /\d/.test(w) ? 0 : -0.4); }, 0) }; })
         .filter(function (x) { return x.n > 0; }).sort(function (x, y) { return y.n - x.n; }).slice(0, 6);
       hits.textContent = '';
       found.forEach(function (x) { var l = document.createElement('a'), s = document.createElement('span'); l.href = x.a.url; l.textContent = x.a.title; s.textContent = x.a.part; l.appendChild(s); hits.appendChild(l); });
@@ -30,7 +30,7 @@
   });
 
   /* What does your fridge say: the reading lights up its row in the table and gives the words for the diary. */
-  var read = $('.read');
+  var read = $('.read:not([data-for])');
   if (read) {
     var t = $('input[type=number]', read), how = $('.howlong', read), diary = $('.diary', read), words = $('.diary span', read), copy = $('.diary button', read);
     var SAY = { ok: 'No action needed.', warm: 'Probed between packs and turned the fridge colder.', under: 'Out of range for less than 4 hours. Moved the food to another fridge. Fault reported.',
@@ -46,6 +46,24 @@
     copy.addEventListener('click', function () { navigator.clipboard.writeText(words.textContent).then(function () { copy.textContent = 'Copied'; }); });
   }
 
+  /* What is at your door: the temperature and the ticks light up their rows and give two texts, for the diary and for the supplier. */
+  var door = $('.read[data-for=delivery]');
+  if (door) {
+    var probe = $('input[type=number]', door), ticks = $$('input[type=checkbox]', door), notes = $$('.diary', door);
+    var WRONG = { soft: 'frozen food had started to thaw', date: 'food was past its use by date', packs: 'packs were open or damaged', pests: 'there were signs of pests' };
+    var judge = function () {
+      var v = parseFloat(String(probe.value).replace(',', '.')), key = isNaN(v) || v < 0 ? '' : v <= 5 ? 'ok' : v <= 8 ? 'warm' : 'over', bad = ticks.filter(function (x) { return x.checked; }).map(function (x) { return x.value; });
+      var why = (key === 'over' ? ['chilled food read ' + v + ' °C'] : []).concat(bad.map(function (b) { return WRONG[b]; })), d = new Date(), p = function (n) { return (n < 10 ? '0' : '') + n; }, at = p(d.getHours()) + ':' + p(d.getMinutes());
+      why = why.length > 1 ? why.slice(0, -1).join(', ') + ' and ' + why[why.length - 1] : why[0];
+      $$('tbody tr', door).forEach(function (r) { r.classList.toggle('on', (r.dataset.k === key && !(key === 'ok' && bad.length)) || bad.indexOf(r.dataset.k) >= 0); }); door.classList.toggle('asked', !!(key || why));
+      var texts = why ? ['Refused at ' + at + ': ' + why + '. Sent back with the driver, supplier told.' + (key === 'ok' || key === 'warm' ? ' Chilled food read ' + v + ' °C.' : ''), 'We refused food from your delivery today at ' + at + ': ' + why + '. ' + (key === 'over' ? 'We take chilled food at 8 °C or below. ' : '') + 'It went back with your driver. Please confirm the credit and tell us when you can replace it.']
+        : key === 'ok' ? ['Accepted at ' + at + ': chilled food read ' + v + ' °C. Put in the fridge.'] : key === 'warm' ? ['Accepted at ' + at + ': chilled food read ' + v + ' °C. More packs and the labels checked. Put in the fridge.'] : [];
+      notes.forEach(function (n, i) { n.classList.toggle('on', !!texts[i]); $('span', n).textContent = texts[i] || ''; $('button', n).textContent = 'Copy'; });
+    };
+    probe.addEventListener('input', judge); ticks.forEach(function (x) { x.addEventListener('change', judge); });
+    notes.forEach(function (n) { var b = $('button', n); b.addEventListener('click', function () { navigator.clipboard.writeText($('span', n).textContent).then(function () { b.textContent = 'Copied'; }); }); });
+  }
+
   /* On a computer or on a phone: one choice for the whole site, kept on this device. */
   var root = document.documentElement;
   function way(w) {
@@ -53,7 +71,9 @@
     $$('.way').forEach(function (s) { var v = $('video', s); if (s.classList.contains(w)) v.preload = 'metadata'; else v.pause(); });
   }
   $$('.switch button').forEach(function (b) { b.addEventListener('click', function () { way(b.dataset.way); try { localStorage.way = b.dataset.way; } catch (e) {} }); });
-  way(root.dataset.way); $$('.watch video').forEach(function (v) { v.preload = 'metadata'; });
+  /* Only one film so far: show it whatever the reader holds, and do not remember that as a choice. */
+  var films = $$('.switch button');
+  way(films.length === 1 ? films[0].dataset.way : root.dataset.way); $$('.watch video').forEach(function (v) { v.preload = 'metadata'; });
 
   /* The phone: search and sections open as one sheet. */
   var sheet = $('.sheet');
