@@ -64,6 +64,23 @@
     notes.forEach(function (n) { var b = $('button', n); b.addEventListener('click', function () { navigator.clipboard.writeText($('span', n).textContent).then(function () { b.textContent = 'Copied'; }); }); });
   }
 
+  /* Cooking, reheating, hot holding: nation, stage and reading give a verdict and the line for the record. */
+  var hot = $('.read[data-for=hot]');
+  if (hot) {
+    var ht = $('input[type=number]', hot), hnote = $('.diary', hot), hwords = $('.diary span', hot), hcopy = $('.diary button', hot);
+    var HNAME = { cook: 'Cooked food', reheat: 'Reheated food', hold: 'Hot held food' };
+    var HLOW = { cook: 'Cooked for longer, probed again.', reheat: 'Reheated for longer, probed again.', hold: 'Reheated and put back, once only.' };
+    var hgo = function () {
+      var nat = ($('input[name=nation]:checked', hot) || {}).value, k = ($('input[name=what]:checked', hot) || {}).value, v = parseFloat(String(ht.value).replace(',', '.'));
+      $$('tbody tr', hot).forEach(function (r) { r.classList.toggle('on', r.dataset.k === k); }); hot.classList.toggle('asked', !!k);
+      var ok = null; if (k && !isNaN(v)) ok = k === 'hold' ? (nat === 'scot' ? v > 63 : v >= 63) : v >= (k === 'reheat' && nat === 'scot' ? 82 : 75);
+      hnote.classList.toggle('on', ok !== null); hcopy.textContent = 'Copy';
+      if (ok !== null) { var d = new Date(), p = function (n) { return (n < 10 ? '0' : '') + n; }; hwords.textContent = HNAME[k] + ' read ' + v + ' °C at ' + p(d.getHours()) + ':' + p(d.getMinutes()) + '. ' + (ok ? 'Within the limit.' : HLOW[k]); }
+    };
+    ht.addEventListener('input', hgo); hot.addEventListener('change', hgo);
+    hcopy.addEventListener('click', function () { navigator.clipboard.writeText(hwords.textContent).then(function () { hcopy.textContent = 'Copied'; }); });
+  }
+
   /* What failed: the choice lights up its row and gives a record to change and copy. */
   var fail = $('.read[data-for=fail]');
   if (fail) {
