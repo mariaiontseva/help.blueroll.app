@@ -75,6 +75,22 @@
     notes.forEach(function (n) { var b = $('button', n); b.addEventListener('click', function () { navigator.clipboard.writeText($('span', n).textContent).then(function () { b.textContent = 'Copied'; }); }); });
   }
 
+  /* How you pay: the choice lights up its row and gives the steps, to send to whoever pays. */
+  var pay = $('.read[data-for=pay]');
+  if (pay) {
+    var pnote = $('.diary', pay), STEPS = {
+      card: 'Blueroll is paid by card. To change the card or cancel: sign in at app.blueroll.app as the owner, open Settings, Billing & subscription, and click Manage subscription.',
+      apple: 'Blueroll is paid through the App Store. To change the card or cancel: on the iPhone that pays, open Settings, tap your name, then Subscriptions, then Blueroll.',
+      google: 'Blueroll is paid through Google Play. To change the card or cancel: on the phone that pays, open the Play Store, tap your picture, then Payments & subscriptions, Subscriptions, Blueroll.' };
+    var choose = function () {
+      var c = $('input:checked', pay), k = c ? c.value : '';
+      $$('tbody tr', pay).forEach(function (r) { r.classList.toggle('on', r.dataset.k === k); }); pay.classList.toggle('asked', !!k);
+      pnote.classList.toggle('on', !!k); $('span', pnote).textContent = STEPS[k] || ''; $('button', pnote).textContent = 'Copy';
+    };
+    $$('input', pay).forEach(function (x) { x.addEventListener('change', choose); });
+    $('button', pnote).addEventListener('click', function () { navigator.clipboard.writeText($('span', pnote).textContent).then(function () { $('button', pnote).textContent = 'Copied'; }); });
+  }
+
   /* Leaving a check: the choice lights up its row. */
   var leaveCheck = $('.read[data-for=leave-check]');
   if (leaveCheck) {
