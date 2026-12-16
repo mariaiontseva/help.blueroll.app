@@ -64,6 +64,19 @@
     notes.forEach(function (n) { var b = $('button', n); b.addEventListener('click', function () { navigator.clipboard.writeText($('span', n).textContent).then(function () { b.textContent = 'Copied'; }); }); });
   }
 
+  /* The line next to the allergen QR code: the site's name goes in, the words to copy come out. */
+  var qr = $('.read[data-for=qr-line]');
+  if (qr) {
+    var site = $('input', qr), line = $('.diary span', qr), give = $('.diary button', qr);
+    var write = function () {
+      var n = site.value.trim();
+      line.textContent = 'Allergens in every dish' + (n ? ' at ' + n : '') + ': scan the QR code with your phone camera. Please tell a member of staff about any allergy before you order.';
+      give.textContent = 'Copy';
+    };
+    site.addEventListener('input', write);
+    give.addEventListener('click', function () { navigator.clipboard.writeText(line.textContent).then(function () { give.textContent = 'Copied'; }); });
+  }
+
   /* Which safe methods your kitchen needs: the ticks light up their rows and list the methods to fill in. */
   var pack = $('.read[data-for=pack]');
   if (pack) {

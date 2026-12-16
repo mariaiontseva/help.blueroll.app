@@ -110,9 +110,9 @@ button, input { font: inherit; color: inherit; }
 .read { margin: 22px 0 0; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; }
 .read-ask { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; padding: 22px 24px; background: var(--mint); }
 .read-ask label.t { display: flex; align-items: center; gap: 12px; color: var(--ink); font-weight: 600; }
-.read-ask input[type=number] { width: 124px; height: 56px; border: 1px solid #b9d3c5; border-radius: 12px; background: #fff; text-align: center; font-size: 26px; font-weight: 700; color: var(--ink); appearance: textfield; -moz-appearance: textfield; }
+.read-ask input[type=number], .read-ask input[type=text] { width: 124px; height: 56px; border: 1px solid #b9d3c5; border-radius: 12px; background: #fff; text-align: center; font-size: 26px; font-weight: 700; color: var(--ink); appearance: textfield; -moz-appearance: textfield; }
 .read-ask input::-webkit-inner-spin-button { appearance: none; }
-.read-ask input[type=number]:focus { outline: 2px solid var(--green); border-color: transparent; }
+.read-ask input[type=number]:focus, .read-ask input[type=text]:focus { outline: 2px solid var(--green); border-color: transparent; }
 .howlong { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; } .howlong[hidden] { display: none; }
 .howlong legend { float: left; margin-right: 4px; padding: 0; color: var(--ink); font-weight: 600; line-height: 44px; }
 .howlong label { position: relative; } .howlong input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
@@ -191,3 +191,4 @@ button, input { font: inherit; color: inherit; }
   .foot-in { padding: 40px 20px; } .foot img { width: 100%; object-fit: contain; object-position: left; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+.read[data-for=qr-line] .read-ask input { width: 220px; font-size: 20px; }
