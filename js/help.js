@@ -64,6 +64,21 @@
     notes.forEach(function (n) { var b = $('button', n); b.addEventListener('click', function () { navigator.clipboard.writeText($('span', n).textContent).then(function () { b.textContent = 'Copied'; }); }); });
   }
 
+  /* What failed: the choice lights up its row and gives a record to change and copy. */
+  var fail = $('.read[data-for=fail]');
+  if (fail) {
+    var fnote = $('.diary', fail), fwords = $('.diary span', fail), fcopy = $('.diary button', fail);
+    var FAIL = { fridge: 'Fridge 1 read 9 °C at {t}. Food moved to the walk-in, engineer called.', cook: 'Chicken read 68 °C in the centre at {t}. Cooked for longer, then 78 °C.',
+      reheat: 'Reheated curry read 64 °C at {t}. Reheated for longer, then 79 °C.', hot: 'Soup in the bain-marie read 58 °C at {t}. Reheated to 78 °C and put back. Once only.',
+      cool: 'Rice not chilled in time at {t}. Thrown away.', pests: 'Mouse droppings under the dry store shelf at {t}. Pest contractor called, shelf and floor cleaned and disinfected, open bags thrown away.' };
+    fail.addEventListener('change', function () {
+      var k = ($('input[name=fail]:checked', fail) || {}).value, d = new Date(), p = function (n) { return (n < 10 ? '0' : '') + n; };
+      $$('tbody tr', fail).forEach(function (r) { r.classList.toggle('on', r.dataset.k === k); }); fail.classList.toggle('asked', !!k);
+      fnote.classList.toggle('on', !!k); fcopy.textContent = 'Copy'; if (k) fwords.textContent = FAIL[k].replace('{t}', p(d.getHours()) + ':' + p(d.getMinutes()));
+    });
+    fcopy.addEventListener('click', function () { navigator.clipboard.writeText(fwords.textContent).then(function () { fcopy.textContent = 'Copied'; }); });
+  }
+
   /* Leaving Blueroll: the choice lights up its row and gives a list of what to download, to copy. */
   var leave = $('.read[data-for=leave]');
   if (leave) {
