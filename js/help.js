@@ -47,6 +47,17 @@
   }
 
   /* What is at your door: the temperature and the ticks light up their rows and give two texts, for the diary and for the supplier. */
+  var inv = $('.read[data-for=invite]');
+  if (inv) {
+    var iw = $('input[name=who]', inv), ic = $('input[name=code]', inv), im = $('input[name=mail]', inv), is = $('.diary span', inv), ib = $('.diary button', inv);
+    var say = function () {
+      var w = iw.value.trim() || 'Jo', c = ic.value.replace(/\s+/g, '') || '418273', m = im.value.trim() || 'jo.green@example.com';
+      is.textContent = 'Hi ' + w + ', you are invited to our food safety records on Blueroll. Sign up at app.blueroll.app or in the Blueroll app, choose Joining a team and type the code ' + c + '. Use ' + m + ', the email this invite went to. The code works for 7 days.';
+      ib.textContent = 'Copy';
+    };
+    [iw, ic, im].forEach(function (x) { x.addEventListener('input', say); });
+    ib.addEventListener('click', function () { navigator.clipboard.writeText(is.textContent).then(function () { ib.textContent = 'Copied'; }); });
+  }
   var door = $('.read[data-for=delivery]');
   if (door) {
     var probe = $('input[type=number]', door), ticks = $$('input[type=checkbox]', door), notes = $$('.diary', door);

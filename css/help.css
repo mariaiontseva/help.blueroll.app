@@ -112,6 +112,8 @@ button, input { font: inherit; color: inherit; }
 .read-ask label.t { display: flex; align-items: center; gap: 12px; color: var(--ink); font-weight: 600; }
 .read-ask input[type=number], .read-ask input[type=text] { width: 124px; height: 56px; border: 1px solid #b9d3c5; border-radius: 12px; background: #fff; text-align: center; font-size: 26px; font-weight: 700; color: var(--ink); appearance: textfield; -moz-appearance: textfield; }
 .read-ask input::-webkit-inner-spin-button { appearance: none; }
+.read-ask input[type=text], .read-ask input[type=email] { height: 56px; padding: 0 14px; border: 1px solid #b9d3c5; border-radius: 12px; background: #fff; font: inherit; font-size: 18px; color: var(--ink); } .read-ask input[type=text] { width: 150px; } .read-ask input[type=email] { width: 260px; max-width: 100%; }
+.read-ask input[type=text]:focus, .read-ask input[type=email]:focus { outline: 2px solid var(--green); border-color: transparent; }
 .read-ask input[type=number]:focus, .read-ask input[type=text]:focus { outline: 2px solid var(--green); border-color: transparent; }
 .howlong { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; } .howlong[hidden] { display: none; }
 .howlong legend { float: left; margin-right: 4px; padding: 0; color: var(--ink); font-weight: 600; line-height: 44px; }
