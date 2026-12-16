@@ -64,6 +64,19 @@
     notes.forEach(function (n) { var b = $('button', n); b.addEventListener('click', function () { navigator.clipboard.writeText($('span', n).textContent).then(function () { b.textContent = 'Copied'; }); }); });
   }
 
+  /* Which supplier fields to add: the ticked details become the list of fields, with the tick each one needs. */
+  var want = $('.read[data-for=fields]');
+  if (want) {
+    var rows = $$('tbody tr', want), list = $('.diary', want), out = $('.diary span', want);
+    var pick = function () {
+      var on = rows.filter(function (r) { return $('input', r).checked; });
+      rows.forEach(function (r) { r.classList.toggle('on', $('input', r).checked); });
+      out.textContent = on.map(function (r) { var k = r.dataset.k.split('|'); return k[0] + (k[1] === 'each' ? ', with Value for each site' : ', one value'); }).join('. ') + (on.length ? '.' : '');
+      list.classList.toggle('on', on.length > 0); want.classList.toggle('asked', on.length > 0);
+    };
+    rows.forEach(function (r) { $('input', r).addEventListener('change', pick); });
+  }
+
   /* The line next to the allergen QR code: the site's name goes in, the words to copy come out. */
   var qr = $('.read[data-for=qr-line]');
   if (qr) {
