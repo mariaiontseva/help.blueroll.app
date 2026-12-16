@@ -64,6 +64,22 @@
     notes.forEach(function (n) { var b = $('button', n); b.addEventListener('click', function () { navigator.clipboard.writeText($('span', n).textContent).then(function () { b.textContent = 'Copied'; }); }); });
   }
 
+  /* Leaving Blueroll: the choice lights up its row and gives a list of what to download, to copy. */
+  var leave = $('.read[data-for=leave]');
+  if (leave) {
+    var note = $('.diary', leave), KEEP = {
+      stop: 'Before the plan ends: Reports as PDF for each month we keep, Reports as CSV for the same dates, HACCP Plan as PDF. Everything also stays in Blueroll to open and download later.',
+      person: 'Nothing to download. Their checks stay with the business, shown as Former member. If they are the only Owner, make someone else Owner first.',
+      close: 'Before closing: Reports as PDF and CSV for every month we keep, HACCP Plan as PDF, the Allergen Matrix, and every document we uploaded. After 30 days nothing can be brought back.' };
+    var pick = function () {
+      var c = $('input:checked', leave), k = c ? c.value : '';
+      $$('tbody tr', leave).forEach(function (r) { r.classList.toggle('on', r.dataset.k === k); }); leave.classList.toggle('asked', !!k);
+      note.classList.toggle('on', !!k); $('span', note).textContent = KEEP[k] || ''; $('button', note).textContent = 'Copy';
+    };
+    $$('input', leave).forEach(function (x) { x.addEventListener('change', pick); });
+    $('button', note).addEventListener('click', function () { navigator.clipboard.writeText($('span', note).textContent).then(function () { $('button', note).textContent = 'Copied'; }); });
+  }
+
   /* Which supplier fields to add: the ticked details become the list of fields, with the tick each one needs. */
   var want = $('.read[data-for=fields]');
   if (want) {
