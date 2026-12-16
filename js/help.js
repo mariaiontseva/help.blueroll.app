@@ -64,6 +64,20 @@
     notes.forEach(function (n) { var b = $('button', n); b.addEventListener('click', function () { navigator.clipboard.writeText($('span', n).textContent).then(function () { b.textContent = 'Copied'; }); }); });
   }
 
+  /* Which safe methods your kitchen needs: the ticks light up their rows and list the methods to fill in. */
+  var pack = $('.read[data-for=pack]');
+  if (pack) {
+    var pNote = $('.diary', pack), pWords = $('.diary span', pack), pCopy = $('.diary button', pack), pTicks = $$('input[type=checkbox]', pack);
+    var tally = function () {
+      var on = pTicks.filter(function (x) { return x.checked; }).map(function (x) { return x.value; }), list = [];
+      $$('tbody tr', pack).forEach(function (r) { var k = on.indexOf(r.dataset.k) >= 0; r.classList.toggle('on', k); if (k) list.push($('td', r).textContent); });
+      pack.classList.toggle('asked', on.length > 0); pNote.classList.toggle('on', on.length > 0); pCopy.textContent = 'Copy';
+      pWords.textContent = list.join(', ').replace(/^./, function (c) { return c.toUpperCase(); }) + '.';
+    };
+    pTicks.forEach(function (x) { x.addEventListener('change', tally); });
+    pCopy.addEventListener('click', function () { navigator.clipboard.writeText(pWords.textContent).then(function () { pCopy.textContent = 'Copied'; }); });
+  }
+
   /* On a computer or on a phone: one choice for the whole site, kept on this device. */
   var root = document.documentElement;
   function way(w) {
