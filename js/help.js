@@ -141,6 +141,20 @@
     v.addEventListener('timeupdate', function () { var now = null; b.forEach(function (x) { if (v.currentTime >= +x.dataset.t) now = x; }); b.forEach(function (x) { x.parentNode.classList.toggle('now', x === now && v.currentTime > 0); }); });
   });
 
+  /* What the button at the bottom says: items and answers give its words and light up the rows. */
+  var pc = $('.read[data-for=phonecheck]');
+  if (pc) {
+    var pn = function (k) { var v = parseInt($('input[name=' + k + ']', pc).value, 10); return isNaN(v) || v < 0 ? null : v; };
+    var say = function () {
+      var need = pn('need'), done = pn('done'), flag = $('input[name=flag]', pc).checked, any = need !== null || done !== null || flag;
+      pc.classList.toggle('asked', any); $('.diary', pc).classList.toggle('on', any);
+      var left = Math.max((need || 0) - (done || 0), 0);
+      $$('tbody tr', pc).forEach(function (r) { r.classList.toggle('on', any && ((r.dataset.k === 'left' && left > 0) || (r.dataset.k === 'flag' && flag) || (r.dataset.k === 'go' && !left))); });
+      if (any) $('.diary span', pc).textContent = (left ? left + ' item' + (left > 1 ? 's' : '') + ' left. Tap it to go to the first empty one.' : 'Complete check. Tap it to send the check.') + (flag ? ' Write what you did under the reading that is out of range.' : '');
+    };
+    $$('input', pc).forEach(function (x) { x.addEventListener('input', say); x.addEventListener('change', say); });
+  }
+
   /* What the logger says: the status lights up its row and says what to do now. */
   var lg = $('.read[data-for=logger]');
   if (lg) {
