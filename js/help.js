@@ -75,6 +75,13 @@
     notes.forEach(function (n) { var b = $('button', n); b.addEventListener('click', function () { navigator.clipboard.writeText($('span', n).textContent).then(function () { b.textContent = 'Copied'; }); }); });
   }
 
+  /* Leaving a check: the choice lights up its row. */
+  var leave = $('.read[data-for=leave]');
+  if (leave) {
+    $$('input[type=radio]', leave).forEach(function (x) { x.addEventListener('change', function () {
+      $$('tbody tr', leave).forEach(function (r) { r.classList.toggle('on', r.dataset.k === x.value); }); leave.classList.add('asked'); }); });
+  }
+
   /* Cooking, reheating, hot holding: nation, stage and reading give a verdict and the line for the record. */
   var hot = $('.read[data-for=hot]');
   if (hot) {
