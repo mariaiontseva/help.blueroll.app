@@ -76,10 +76,10 @@
   }
 
   /* Leaving a check: the choice lights up its row. */
-  var leave = $('.read[data-for=leave]');
-  if (leave) {
-    $$('input[type=radio]', leave).forEach(function (x) { x.addEventListener('change', function () {
-      $$('tbody tr', leave).forEach(function (r) { r.classList.toggle('on', r.dataset.k === x.value); }); leave.classList.add('asked'); }); });
+  var leaveCheck = $('.read[data-for=leave-check]');
+  if (leaveCheck) {
+    $$('input[type=radio]', leaveCheck).forEach(function (x) { x.addEventListener('change', function () {
+      $$('tbody tr', leaveCheck).forEach(function (r) { r.classList.toggle('on', r.dataset.k === x.value); }); leaveCheck.classList.add('asked'); }); });
   }
 
   /* Cooking, reheating, hot holding: nation, stage and reading give a verdict and the line for the record. */
