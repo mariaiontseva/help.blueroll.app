@@ -114,4 +114,16 @@
     var from = /[?&]t=(\d+)/.exec(location.search); if (from) v.currentTime = +from[1];
     v.addEventListener('timeupdate', function () { var now = null; b.forEach(function (x) { if (v.currentTime >= +x.dataset.t) now = x; }); b.forEach(function (x) { x.parentNode.classList.toggle('now', x === now && v.currentTime > 0); }); });
   });
+
+  /* What the logger says: the status lights up its row and says what to do now. */
+  var lg = $('.read[data-for=logger]');
+  if (lg) {
+    var pick = $('select', lg);
+    pick.addEventListener('change', function () {
+      var k = pick.value, row = null;
+      $$('tbody tr', lg).forEach(function (r) { var on = r.dataset.k === k; r.classList.toggle('on', on); if (on) row = r; });
+      lg.classList.toggle('asked', !!row); $('.diary', lg).classList.toggle('on', !!row);
+      if (row) $('.diary span', lg).textContent = row.cells[1].textContent.trim() + ' ' + row.cells[2].textContent.trim();
+    });
+  }
 })();
