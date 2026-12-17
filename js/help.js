@@ -58,6 +58,22 @@
     [iw, ic, im].forEach(function (x) { x.addEventListener('input', say); });
     ib.addEventListener('click', function () { navigator.clipboard.writeText(is.textContent).then(function () { ib.textContent = 'Copied'; }); });
   }
+
+  /* Web estate status: progress, incidents and readings waiting for action. */
+  var est = $('.read[data-for=estate]');
+  if (est) {
+    var en = function (k) { var v = parseInt($('input[name=' + k + ']', est).value, 10); return isNaN(v) || v < 0 ? null : v; }, es = $('.diary span', est), ed = $('.diary', est);
+    var judgeSite = function () {
+      var any = ['done', 'due', 'open', 'flag'].some(function (k) { return en(k) !== null; });
+      est.classList.toggle('asked', any); ed.classList.toggle('on', any);
+      if (!any) { $$('tbody tr', est).forEach(function (r) { r.classList.toggle('on', false); }); return; }
+      var due = en('due') || 0, done = Math.min(en('done') || 0, due), open = en('open') || 0, flag = en('flag') || 0, pct = due ? Math.round(done / due * 100) : 0;
+      var key = open >= 3 || (due && pct < 25) ? 'hot' : !open && !flag && (!due || pct >= 45) ? 'ok' : 'warm';
+      $$('tbody tr', est).forEach(function (r) { r.classList.toggle('on', r.dataset.k === key); });
+      es.textContent = (key === 'hot' ? 'Critical' : key === 'ok' ? 'On track' : 'Attention') + (due ? ': ' + pct + '% of today’s checks done' : ': no checks due today') + (open ? ', ' + open + ' open incident' + (open > 1 ? 's' : '') : '') + (flag ? ', ' + flag + ' reading' + (flag > 1 ? 's' : '') + ' with no action' : '') + '.';
+    };
+    $$('input', est).forEach(function (x) { x.addEventListener('input', judgeSite); });
+  }
   var door = $('.read[data-for=delivery]');
   if (door) {
     var probe = $('input[type=number]', door), ticks = $$('input[type=checkbox]', door), notes = $$('.diary', door);
@@ -241,6 +257,22 @@
       rows.forEach(function (r) { var t = (r.textContent + ' ' + (r.dataset.w || '')).toLowerCase(); r.classList.toggle('on', q.length > 0 && q.some(function (w) { return t.indexOf(w) >= 0; })); });
       where.classList.toggle('asked', q.length > 0);
     });
+  }
+
+  /* One dish's row: the ticks light up the allergens and give the line for the menu. */
+  var row = $('.read[data-for=matrix]');
+  if (row) {
+    var has = $$('input[name=has]', row), may = $$('input[name=may]', row), line = $('.diary', row), cp = $('.diary button', row);
+    var list = function (xs) { return xs.length > 1 ? xs.slice(0, -1).join(', ') + ' and ' + xs[xs.length - 1] : xs[0]; };
+    var build = function () {
+      var c = has.filter(function (x) { return x.checked; }).map(function (x) { return x.value; }), m = may.filter(function (x) { return x.checked && c.indexOf(x.value) < 0; }).map(function (x) { return x.value; });
+      $$('tbody tr', row).forEach(function (r) { var k = r.dataset.k; r.classList.toggle('on', c.indexOf(k) >= 0 || m.indexOf(k) >= 0); r.classList.toggle('warm', m.indexOf(k) >= 0); r.classList.toggle('hot', c.indexOf(k) >= 0); });
+      row.classList.toggle('asked', !!(c.length || m.length));
+      var t = [c.length ? 'Contains ' + list(c) + '.' : '', m.length ? 'May contain ' + list(m) + '.' : ''].filter(Boolean).join(' ');
+      line.classList.toggle('on', !!(c.length || m.length)); $('span', line).textContent = t; cp.textContent = 'Copy';
+    };
+    has.concat(may).forEach(function (x) { x.addEventListener('change', build); });
+    cp.addEventListener('click', function () { navigator.clipboard.writeText($('span', line).textContent).then(function () { cp.textContent = 'Copied'; }); });
   }
 
   /* On a computer or on a phone: one choice for the whole site, kept on this device. */
