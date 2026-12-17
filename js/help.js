@@ -186,6 +186,63 @@
     pCopy.addEventListener('click', function () { navigator.clipboard.writeText(pWords.textContent).then(function () { pCopy.textContent = 'Copied'; }); });
   }
 
+  /* Fridge or freezer: the reading lights up its row and gives the line for the record. */
+  var unit = $('.read[data-for=unit]');
+  if (unit) {
+    var ut = $('input[type=number]', unit), unote = $('.diary', unit), uwords = $('.diary span', unit), ucopy = $('.diary button', unit);
+    var USAY = { 'fridge-ok': 'No action needed.', 'fridge-warm': 'Fridge turned colder, read again.', 'fridge-hot': 'Above 8 °C: food moved or thrown away by the four hour rule.',
+      'freezer-ok': 'No action needed.', 'freezer-warm': 'Freezer turned colder, read again.' };
+    var ugo = function () {
+      var kind = ($('input[name=unit]:checked', unit) || {}).value, v = parseFloat(String(ut.value).replace(',', '.')), key = '';
+      if (kind && !isNaN(v)) key = kind === 'fridge' ? (v <= 5 ? 'fridge-ok' : v <= 8 ? 'fridge-warm' : 'fridge-hot') : (v <= -18 ? 'freezer-ok' : 'freezer-warm');
+      $$('tbody tr', unit).forEach(function (r) { r.classList.toggle('on', r.dataset.k === key); }); unit.classList.toggle('asked', !!key);
+      unote.classList.toggle('on', !!key); ucopy.textContent = 'Copy';
+      if (key) { var d = new Date(), p = function (n) { return (n < 10 ? '0' : '') + n; }; uwords.textContent = (kind === 'fridge' ? 'Fridge' : 'Freezer') + ' read ' + v + ' °C at ' + p(d.getHours()) + ':' + p(d.getMinutes()) + '. ' + USAY[key]; }
+    };
+    ut.addEventListener('input', ugo); unit.addEventListener('change', ugo);
+    ucopy.addEventListener('click', function () { navigator.clipboard.writeText(uwords.textContent).then(function () { ucopy.textContent = 'Copied'; }); });
+  }
+
+  /* What happened: the choice lights up its row and gives a first line for the incident, to finish with the details. */
+  var inc = $('.read[data-for=incident]');
+  if (inc) {
+    var iNote = $('.diary', inc), iWords = $('.diary span', inc), iCopy = $('.diary button', inc);
+    var LINE = { ill: 'Complaint: a customer felt ill after eating here on [day]. Dish: [dish]. Same batch taken off sale. Diary, temperature records, other complaints and staff illness checked.',
+      allergy: 'Complaint: a customer had an allergic reaction to [dish] on [day]. Allergen: [allergen]. Same batch taken off sale. Staff who made it spoken to, other complaints checked.',
+      object: 'Complaint: a customer found [what] in [dish] on [day]. Same batch taken off sale. Supplier told: [yes or no].',
+      staff: 'Illness: [name] reported diarrhoea or vomiting on [day] and went home. Unwrapped food they handled thrown away. Back after 48 hours with no symptoms.' };
+    var pick = function () {
+      var k = ($('input[type=radio]:checked', inc) || {}).value;
+      $$('tbody tr', inc).forEach(function (r) { r.classList.toggle('on', r.dataset.k === k); });
+      inc.classList.toggle('asked', !!k); iNote.classList.toggle('on', !!k); iWords.textContent = k ? LINE[k] : ''; iCopy.textContent = 'Copy';
+    };
+    inc.addEventListener('change', pick);
+    iCopy.addEventListener('click', function () { navigator.clipboard.writeText(iWords.textContent).then(function () { iCopy.textContent = 'Copied'; }); });
+  }
+
+  /* What the menu import reads in one allergen cell: the row lights up. The same words as the import itself. */
+  var cell = $('.read[data-for=cell]');
+  if (cell) {
+    var box = $('input', cell), CELL = { contains: ['y', 'yes', 'x', '✓', '✔', 'true', '1', 'contains', 'c'], may: ['may', 'm', 'may contain', 'traces', 'trace', 'may contain traces'], none: ['n', 'no', '-', 'none', '0', 'false'] };
+    var said = function () {
+      var x = box.value.trim().toLowerCase().replace(/\s+/g, ' '), k = x === '' ? '' : 'bad';
+      Object.keys(CELL).forEach(function (n) { if (x && CELL[n].indexOf(x) >= 0) k = n; });
+      $$('tbody tr', cell).forEach(function (r) { r.classList.toggle('on', r.dataset.k === k); }); cell.classList.toggle('asked', !!k);
+    };
+    box.addEventListener('input', said);
+  }
+
+  /* Your paper sheet: the words you type light up the rows that hold it in Blueroll. */
+  var where = $('.read[data-for=where]');
+  if (where) {
+    var ask = $('input', where), rows = $$('tbody tr', where);
+    ask.addEventListener('input', function () {
+      var q = ask.value.toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').split(' ').filter(function (w) { return w.length > 2; });
+      rows.forEach(function (r) { var t = (r.textContent + ' ' + (r.dataset.w || '')).toLowerCase(); r.classList.toggle('on', q.length > 0 && q.some(function (w) { return t.indexOf(w) >= 0; })); });
+      where.classList.toggle('asked', q.length > 0);
+    });
+  }
+
   /* On a computer or on a phone: one choice for the whole site, kept on this device. */
   var root = document.documentElement;
   function way(w) {
@@ -247,5 +304,18 @@
       lg.classList.toggle('asked', !!row); $('.diary', lg).classList.toggle('on', !!row);
       if (row) $('.diary span', lg).textContent = row.cells[1].textContent.trim() + ' ' + row.cells[2].textContent.trim();
     });
+  }
+
+  /* How many sites: open and closed sites light up their rows and give the monthly bill. */
+  var sites = $('.read[data-for=sites]');
+  if (sites) {
+    var sn = function (k) { var v = parseInt($('input[name=' + k + ']', sites).value, 10); return isNaN(v) || v < 0 ? null : v; };
+    var bill = function () {
+      var o = sn('open'), c = sn('shut'), any = o !== null || c !== null; o = o || 0; c = c || 0;
+      sites.classList.toggle('asked', any); $('.diary', sites).classList.toggle('on', any);
+      $$('tbody tr', sites).forEach(function (r) { r.classList.toggle('on', any && ((r.dataset.k === 'self' && o > 0 && o <= 3) || (r.dataset.k === 'ask' && o > 3) || (r.dataset.k === 'off' && c > 0))); });
+      if (any) $('.diary span', sites).textContent = o + ' open site' + (o === 1 ? '' : 's') + ': £' + (o * 24.99).toFixed(2) + ' a month.' + (c ? ' ' + c + ' archived: £0, records kept.' : '');
+    };
+    $$('input', sites).forEach(function (x) { x.addEventListener('input', bill); });
   }
 })();
