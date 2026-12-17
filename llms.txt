@@ -1,0 +1,57 @@
+# Blueroll Help Centre
+
+> Public guides to using Blueroll for food safety records in UK kitchens.
+
+Published by Blueroll. The guides distinguish product instructions from UK food safety rules and link to official sources where relevant.
+
+## Daily checks
+
+- [Set up opening and closing checks](https://help.blueroll.app/daily-checks/opening-and-closing-checks/): Switch on the ready-made lists in the Template library, then choose who does them and by what time.
+- [Do a check on the phone](https://help.blueroll.app/daily-checks/do-a-check-on-the-phone/): Open Checks, answer each item and tap Complete check. If something is missing, the button takes you to it.
+- [Finish a check later](https://help.blueroll.app/daily-checks/finish-a-check-later/): Tap Finish later. The check waits on Today, and anyone at the site can finish it.
+- [When something fails: record what you did](https://help.blueroll.app/daily-checks/corrective-actions/): Write what you did next to the failed item. If you forgot, open the check and choose Add action.
+
+## Temperatures
+
+- [Fridge above 8 °C: what to do](https://help.blueroll.app/temperatures/fridge-above-8-degrees/): Above 8 °C for more than four hours, throw the food away. For less, move it somewhere cold.
+- [Set up fridge and freezer checks](https://help.blueroll.app/temperatures/fridge-and-freezer-checks/): Name your fridges and freezers once. Each gets its own line in the daily check, with its own range.
+- [Cooking, reheating and hot holding limits](https://help.blueroll.app/temperatures/cooking-reheating-hot-holding/): Cook to 75 °C and keep hot food at 63 °C or above. Reheat to 75 °C, or 82 °C in Scotland.
+- [Connect a Wi-Fi temperature logger](https://help.blueroll.app/temperatures/wifi-loggers/): Add the logger in Settings, Thermometers. Its readings then arrive by themselves.
+
+## Allergens and labels
+
+- [Make an allergen matrix from your menu](https://help.blueroll.app/allergens-and-labels/allergen-matrix-from-menu/): Add your dishes and tick their allergens. The table of dishes against the 14 allergens is then ready to print.
+- [Import a menu or a recipe](https://help.blueroll.app/allergens-and-labels/import-a-menu/): Fill in our spreadsheet and upload it. Or send us a PDF or photos of the menu and we load it for you.
+- [Give guests an allergen menu by QR code](https://help.blueroll.app/allergens-and-labels/allergen-menu-qr-code/): Print the poster with the QR code. Guests scan it and see the allergens in every dish.
+
+## Deliveries and suppliers
+
+- [Accept or refuse a delivery](https://help.blueroll.app/deliveries-and-suppliers/accept-or-refuse-a-delivery/): Accept chilled food at 5 °C or below. Above 8 °C, refuse it. In between, check before you accept.
+- [Keep an approved supplier list](https://help.blueroll.app/deliveries-and-suppliers/approved-suppliers/): One list for all your sites: what each supplier brings, contacts and delivery days.
+- [Store account numbers for each site](https://help.blueroll.app/deliveries-and-suppliers/supplier-account-numbers/): Add a supplier field with a value for each site. Every kitchen then sees its own account number.
+
+## Team and tablets
+
+- [Invite or remove someone](https://help.blueroll.app/team-and-tablets/invite-or-remove-someone/): Invite by email with a six-digit code. When someone leaves, remove them: their records stay.
+
+## Several sites
+
+- [See every site on one screen](https://help.blueroll.app/several-sites/all-sites-view/): Choose All sites to see today's checks, open incidents and the kitchens that need attention.
+- [Add or archive a site](https://help.blueroll.app/several-sites/add-or-archive-a-site/): Add up to three sites yourself by postcode. An archived site keeps its records and is no longer charged.
+
+## Inspections and HACCP
+
+- [Fill in your HACCP Pack](https://help.blueroll.app/inspections-and-haccp/haccp-pack/): Answer plain questions about your kitchen, about 15 minutes. Blueroll fills in most of the pack from them.
+- [Record an incident or a complaint](https://help.blueroll.app/inspections-and-haccp/incidents-and-complaints/): Write what happened and how serious it was. Once it is dealt with, add a note and mark it resolved.
+- [Keep certificates in one place](https://help.blueroll.app/inspections-and-haccp/certificates-and-documents/): Upload certificates, insurance and contracts with their expiry dates. The ones running out come first.
+
+## Price and account
+
+- [What Blueroll does](https://help.blueroll.app/price-and-account/what-blueroll-does/): Where to keep your checks, temperatures, allergens, labels, deliveries, team records and HACCP Pack in Blueroll.
+- [Change your card or cancel](https://help.blueroll.app/price-and-account/cancel-or-change-card/): Go to Settings, Billing & subscription, Manage subscription. If you pay through an app store, do it in the store.
+- [What happens to your records if you leave](https://help.blueroll.app/price-and-account/your-records-if-you-leave/): When you stop paying nothing is deleted. You can still open and download everything.
+
+## Optional
+
+- [Blueroll](https://blueroll.app/): Product information.
+- [Free food safety templates](https://blueroll.app/tools.html): Printable resources for UK kitchens.

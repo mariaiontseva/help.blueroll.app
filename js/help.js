@@ -23,11 +23,56 @@
     input.addEventListener('focus', load); input.addEventListener('input', function () { load(); show(); });
     input.addEventListener('keydown', function (e) {
       var l = $$('a', hits); if (e.key === 'Escape') hits.classList.remove('on'); if (!l.length) return;
-      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); at = (at + (e.key === 'ArrowDown' ? 1 : -1) + l.length) % l.length; l.forEach(function (x, i) { x.classList.toggle('at', i === at); }); }
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        at = e.key === 'ArrowDown' ? (at + 1) % l.length : at < 0 ? l.length - 1 : (at - 1 + l.length) % l.length;
+        l.forEach(function (x, i) { x.classList.toggle('at', i === at); });
+      }
       if (e.key === 'Enter') { e.preventDefault(); location.href = l[Math.max(at, 0)].href; }
     });
     document.addEventListener('click', function (e) { if (!box.contains(e.target)) hits.classList.remove('on'); });
   });
+
+  var homeSearch = $('.home-intro .find');
+  if (homeSearch) {
+    var homeInput = $('input', homeSearch);
+    var searchKey = $('.find-key', homeSearch);
+    var desktopKeys = matchMedia('(min-width: 601px) and (hover: hover) and (pointer: fine)');
+    function showSearchKey() {
+      searchKey.hidden = !desktopKeys.matches;
+      if (desktopKeys.matches) homeInput.setAttribute('aria-keyshortcuts', '/');
+      else homeInput.removeAttribute('aria-keyshortcuts');
+    }
+    showSearchKey();
+    desktopKeys.addEventListener('change', showSearchKey);
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== '/' || !desktopKeys.matches || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey ||
+          e.target.closest('input, textarea, select, [contenteditable], dialog')) return;
+      e.preventDefault();
+      homeInput.focus();
+    });
+  }
+
+  var visual = $('.hero-visual');
+  if (visual) {
+    var motion = matchMedia('(prefers-reduced-motion: reduce)');
+    var replay = $('.hero-replay', visual);
+    function playIllustration() {
+      if (motion.matches) return;
+      visual.classList.remove('is-animating');
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () { if (!motion.matches) visual.classList.add('is-animating'); });
+      });
+    }
+    function updateMotion() {
+      replay.hidden = motion.matches;
+      if (motion.matches) visual.classList.remove('is-animating');
+      else playIllustration();
+    }
+    replay.addEventListener('click', playIllustration);
+    motion.addEventListener('change', updateMotion);
+    updateMotion();
+  }
 
   /* What does your fridge say: the reading lights up its row in the table and gives the words for the diary. */
   var read = $('.read:not([data-for])');
