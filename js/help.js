@@ -297,6 +297,38 @@
     sheet.addEventListener('click', function (e) { if (e.target.closest('[data-close], a')) sheet.close(); });
   }
 
+  /* A new supplier: the ticks light up their rows and give one line for the supplier's notes. */
+  var sup = $('.read[data-for=supplier]');
+  if (sup) {
+    var asks = $$('input[type=checkbox]', sup), line = $('.diary', sup), said = $('.diary span', sup), cs = $('.diary button', sup);
+    var and = function (l) { return l.length > 1 ? l.slice(0, -1).join(', ') + ' and ' + l[l.length - 1] : l[0]; };
+    var sum = function () {
+      var yes = asks.filter(function (x) { return x.checked; }).map(function (x) { return x.value; }), no = asks.filter(function (x) { return !x.checked; }).map(function (x) { return x.value; });
+      asks.forEach(function (x) { var r = x.closest('tr'); r.classList.toggle('on', x.checked); r.classList.toggle('ok', x.checked); });
+      var d = new Date(), day = d.getDate() + ' ' + 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[d.getMonth()] + ' ' + d.getFullYear();
+      sup.classList.toggle('asked', yes.length > 0); line.classList.toggle('on', yes.length > 0); cs.textContent = 'Copy';
+      said.textContent = yes.length ? 'Checked ' + day + ': ' + and(yes) + '.' + (no.length ? ' Still to ask: ' + and(no) + '.' : '') : '';
+    };
+    asks.forEach(function (x) { x.addEventListener('change', sum); });
+    cs.addEventListener('click', function () { navigator.clipboard.writeText(said.textContent).then(function () { cs.textContent = 'Copied'; }); });
+  }
+
+  /* When does it run out: the date on the paper and how long it lasts light up what Blueroll will show, and give the expiry date to type. */
+  var exp = $('.read[data-for=expiry]');
+  if (exp) {
+    var when = $('.when', exp), long = $('.long', exp), out = $('.diary', exp), date = $('.diary span', exp), ce = $('.diary button', exp);
+    var count = function () {
+      var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(when.value); exp.classList.toggle('asked', !!m); out.classList.toggle('on', !!m); ce.textContent = 'Copy';
+      if (!m) { $$('tbody tr', exp).forEach(function (r) { r.classList.toggle('on', false); }); return; }
+      var e = new Date(+m[1], +m[2] - 1 + +long.value, +m[3]), t = new Date(), today = new Date(t.getFullYear(), t.getMonth(), t.getDate());
+      var days = Math.round((e - today) / 864e5), key = days < 0 ? 'over' : days <= 30 ? 'soon' : 'ok', p = function (n) { return (n < 10 ? '0' : '') + n; };
+      $$('tbody tr', exp).forEach(function (r) { r.classList.toggle('on', r.dataset.k === key); });
+      date.textContent = p(e.getDate()) + '/' + p(e.getMonth() + 1) + '/' + e.getFullYear() + (days < 0 ? ', ' + -days + (days === -1 ? ' day' : ' days') + ' ago' : days === 0 ? ', today' : ', in ' + days + (days === 1 ? ' day' : ' days'));
+    };
+    when.addEventListener('input', count); when.addEventListener('change', count); long.addEventListener('change', count);
+    ce.addEventListener('click', function () { navigator.clipboard.writeText(date.textContent.split(',')[0]).then(function () { ce.textContent = 'Copied'; }); });
+  }
+
   /* The menu marks the part of the guide that is on the screen. */
   var heads = $$('.side .heads a').map(function (l) { return { l: l, h: document.getElementById(l.hash.slice(1)) }; });
   if (heads.length) {
