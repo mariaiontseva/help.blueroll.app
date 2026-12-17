@@ -1,6 +1,6 @@
 # Blueroll Help Centre
 
-> Public guides to using Blueroll for food safety records in UK kitchens.
+> Public guides to Blueroll and food safety requirements for UK kitchens.
 
 Published by Blueroll. The guides distinguish product instructions from UK food safety rules and link to official sources where relevant.
 
@@ -44,6 +44,20 @@ Published by Blueroll. The guides distinguish product instructions from UK food 
 - [Fill in your HACCP Pack](https://help.blueroll.app/inspections-and-haccp/haccp-pack/): Answer plain questions about your kitchen, about 15 minutes. Blueroll fills in most of the pack from them.
 - [Record an incident or a complaint](https://help.blueroll.app/inspections-and-haccp/incidents-and-complaints/): Write what happened and how serious it was. Once it is dealt with, add a note and mark it resolved.
 - [Keep certificates in one place](https://help.blueroll.app/inspections-and-haccp/certificates-and-documents/): Upload certificates, insurance and contracts with their expiry dates. The ones running out come first.
+
+## Food safety law
+
+- [When to register a food business](https://help.blueroll.app/food-safety-law/register-a-food-business/): Most food businesses must register each site with its council at least 28 days before trading.
+- [When to review your HACCP plan](https://help.blueroll.app/food-safety-law/haccp-review/): Have food safety procedures based on HACCP in place before you start handling food.
+- [How often to check food temperatures](https://help.blueroll.app/food-safety-law/temperature-checks/): In England, Wales and Northern Ireland, hold food covered by the rules at 8 °C or below when cold and 63 °C or above when hot.
+- [How often to clean a commercial kitchen](https://help.blueroll.app/food-safety-law/cleaning-and-disinfection/): Set a cleaning schedule.
+- [When food handlers need hygiene training](https://help.blueroll.app/food-safety-law/food-hygiene-training/): Give food handlers training, instruction and supervision suited to their work.
+- [When a food handler can return after illness](https://help.blueroll.app/food-safety-law/food-handler-illness/): Keep staff with diarrhoea or vomiting away from open food.
+- [When to give allergen information for loose food](https://help.blueroll.app/food-safety-law/allergen-information-loose-food/): Make accurate information about the 14 regulated allergens available before orders are placed.
+- [When to label food packed for direct sale](https://help.blueroll.app/food-safety-law/ppds-labelling/): For in-person sales, give the food name and, where required, the full ingredients list with allergens emphasised.
+- [What supplier traceability records you need](https://help.blueroll.app/food-safety-law/supplier-traceability/): Keep records that identify who supplied your food and which businesses you supplied.
+- [How often to check a food business for pests](https://help.blueroll.app/food-safety-law/pest-control/): Check the premises regularly and look for signs of pests on deliveries.
+- [When to withdraw or recall unsafe food](https://help.blueroll.app/food-safety-law/food-withdrawals-and-recalls/): Stop using or selling suspect food.
 
 ## Price and account
 

@@ -33,25 +33,43 @@
     document.addEventListener('click', function (e) { if (!box.contains(e.target)) hits.classList.remove('on'); });
   });
 
-  var homeSearch = $('.home-intro .find');
-  if (homeSearch) {
-    var homeInput = $('input', homeSearch);
-    var searchKey = $('.find-key', homeSearch);
-    var desktopKeys = matchMedia('(min-width: 601px) and (hover: hover) and (pointer: fine)');
-    function showSearchKey() {
-      searchKey.hidden = !desktopKeys.matches;
-      if (desktopKeys.matches) homeInput.setAttribute('aria-keyshortcuts', '/');
-      else homeInput.removeAttribute('aria-keyshortcuts');
-    }
-    showSearchKey();
-    desktopKeys.addEventListener('change', showSearchKey);
-    document.addEventListener('keydown', function (e) {
-      if (e.key !== '/' || !desktopKeys.matches || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey ||
-          e.target.closest('input, textarea, select, [contenteditable], dialog')) return;
+  var root = document.documentElement;
+  var sheet = $('.sheet'), homeInput = $('#help-search'), searchKey = $('.find-key');
+  function openSheet(view) {
+    sheet.dataset.view = view;
+    sheet.setAttribute('aria-label', view === 'find' ? 'Search help' : 'Help topics');
+    sheet.showModal();
+    root.style.overflow = 'hidden';
+    if (view === 'find') $('input', sheet).focus();
+  }
+  if (sheet.showModal) {
+    $$('[data-sheet]').forEach(function (b) { b.addEventListener('click', function (e) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
-      homeInput.focus();
+      openSheet(b.dataset.sheet);
+    }); });
+    sheet.addEventListener('close', function () { root.style.overflow = ''; });
+    sheet.addEventListener('click', function (e) {
+      if (e.target === sheet || e.target.closest('[data-close], a')) sheet.close();
     });
   }
+  var desktopKeys = matchMedia('(min-width: 601px) and (hover: hover) and (pointer: fine)');
+  var shortcutTarget = homeInput || $('[data-sheet="find"]');
+  function showSearchKey() {
+    if (searchKey) searchKey.hidden = !desktopKeys.matches;
+    if (desktopKeys.matches) shortcutTarget.setAttribute('aria-keyshortcuts', '/');
+    else shortcutTarget.removeAttribute('aria-keyshortcuts');
+  }
+  showSearchKey();
+  desktopKeys.addEventListener('change', showSearchKey);
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== '/' || !desktopKeys.matches || sheet.open || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey ||
+        e.target.closest('input, textarea, select, [contenteditable], dialog')) return;
+    if (homeInput) homeInput.focus();
+    else if (sheet.showModal) openSheet('find');
+    else return;
+    e.preventDefault();
+  });
 
   var visual = $('.hero-visual');
   if (visual) {
@@ -321,7 +339,6 @@
   }
 
   /* On a computer or on a phone: one choice for the whole site, kept on this device. */
-  var root = document.documentElement;
   function way(w) {
     root.dataset.way = w; $$('.switch button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.way === w); });
     $$('.way').forEach(function (s) { var v = $('video', s); if (s.classList.contains(w)) v.preload = 'metadata'; else v.pause(); });
@@ -330,17 +347,6 @@
   /* Only one film so far: show it whatever the reader holds, and do not remember that as a choice. */
   var films = $$('.switch button');
   way(films.length === 1 ? films[0].dataset.way : root.dataset.way); $$('.watch video').forEach(function (v) { v.preload = 'metadata'; });
-
-  /* The phone: search and sections open as one sheet. */
-  var sheet = $('.sheet');
-  $$('[data-sheet]').forEach(function (b) { b.addEventListener('click', function (e) {
-    if (!sheet.showModal) return; e.preventDefault(); sheet.showModal(); root.style.overflow = 'hidden';
-    if (b.dataset.sheet === 'find') $('input', sheet).focus(); else { sheet.focus(); var c = $('[aria-current]', sheet); if (c) c.scrollIntoView({ block: 'center' }); }
-  }); });
-  if (sheet) {
-    sheet.addEventListener('close', function () { root.style.overflow = ''; });
-    sheet.addEventListener('click', function (e) { if (e.target.closest('[data-close], a')) sheet.close(); });
-  }
 
   /* A new supplier: the ticks light up their rows and give one line for the supplier's notes. */
   var sup = $('.read[data-for=supplier]');
@@ -374,10 +380,21 @@
     ce.addEventListener('click', function () { navigator.clipboard.writeText(date.textContent.split(',')[0]).then(function () { ce.textContent = 'Copied'; }); });
   }
 
-  /* The menu marks the part of the guide that is on the screen. */
-  var heads = $$('.side .heads a').map(function (l) { return { l: l, h: document.getElementById(l.hash.slice(1)) }; });
+  /* The article outline follows the section the reader is on. */
+  var heads = $$('.toc-rail a').map(function (link) {
+    return { link: link, heading: document.getElementById(link.hash.slice(1)) };
+  });
   if (heads.length) {
-    var mark = function () { var now = null; heads.forEach(function (x) { if (x.h.getBoundingClientRect().top < innerHeight * .4) now = x; }); if (innerHeight + scrollY > document.body.scrollHeight - 4) now = heads[heads.length - 1]; heads.forEach(function (x) { x.l.classList.toggle('at', x === now); }); };
+    var mark = function () {
+      var current = null;
+      heads.forEach(function (section) {
+        if (section.heading.getBoundingClientRect().top < 140) current = section;
+      });
+      heads.forEach(function (section) {
+        if (section === current) section.link.setAttribute('aria-current', 'location');
+        else section.link.removeAttribute('aria-current');
+      });
+    };
     addEventListener('scroll', mark, { passive: true }); mark();
   }
 
