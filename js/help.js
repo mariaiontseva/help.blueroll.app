@@ -338,6 +338,24 @@
     cp.addEventListener('click', function () { navigator.clipboard.writeText($('span', line).textContent).then(function () { cp.textContent = 'Copied'; }); });
   }
 
+  /* Who asked for the records: the choice lights up its row and says which dates and buttons to use in Reports. */
+  var asked = $('.read[data-for=records]');
+  if (asked) {
+    var aNote = $('.diary', asked), aWords = $('.diary span', asked), aCopy = $('.diary button', asked);
+    var day = function (d) { return d.getDate() + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.getMonth()]; };
+    var chooseAsked = function () {
+      var k = ($('input[type=radio]:checked', asked) || {}).value, to = new Date(), from = new Date(to.getTime() - 29 * 864e5), span = day(from) + ' to ' + day(to);
+      var SAY = { door: 'No dates: open HACCP Pack, View document, then Present on a tablet or Share with inspector.',
+        email: 'Last 30 days is ' + span + '. For other dates choose Custom. Then Export PDF and save it as a PDF to attach.',
+        review: 'Last 30 days is ' + span + '. Read Flagged items and Checks without evidence, then write the review in your diary.',
+        sheet: 'Choose the dates, Last 30 days is ' + span + '. Then CSV.' };
+      $$('tbody tr', asked).forEach(function (r) { r.classList.toggle('on', r.dataset.k === k); });
+      asked.classList.toggle('asked', !!k); aNote.classList.toggle('on', !!k); aWords.textContent = k ? SAY[k] : ''; aCopy.textContent = 'Copy';
+    };
+    asked.addEventListener('change', chooseAsked);
+    aCopy.addEventListener('click', function () { navigator.clipboard.writeText(aWords.textContent).then(function () { aCopy.textContent = 'Copied'; }); });
+  }
+
   /* Ready for the visit: the ticks light up their rows and the rest is gathered to copy. */
   var visit = $('.read[data-for=visit]');
   if (visit) {
