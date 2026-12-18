@@ -338,6 +338,20 @@
     cp.addEventListener('click', function () { navigator.clipboard.writeText($('span', line).textContent).then(function () { cp.textContent = 'Copied'; }); });
   }
 
+  /* Ready for the visit: the ticks light up their rows and the rest is gathered to copy. */
+  var visit = $('.read[data-for=visit]');
+  if (visit) {
+    var marks = $$('input[type=checkbox]', visit), left = $('.diary', visit), list = $('.diary span', visit), cv = $('.diary button', visit);
+    var tally = function () {
+      var todo = marks.filter(function (x) { return !x.checked; }).map(function (x) { return x.value; });
+      marks.forEach(function (x) { var r = x.closest('tr'); r.classList.toggle('on', x.checked); r.classList.toggle('ok', x.checked); });
+      visit.classList.add('asked'); left.classList.add('on'); cv.textContent = 'Copy';
+      list.textContent = todo.length ? todo.join(', ').replace(/^./, function (c) { return c.toUpperCase(); }) + '.' : 'Nothing. You can show it all.';
+    };
+    marks.forEach(function (x) { x.addEventListener('change', tally); });
+    cv.addEventListener('click', function () { navigator.clipboard.writeText('Before the inspection: ' + list.textContent).then(function () { cv.textContent = 'Copied'; }); });
+  }
+
   /* On a computer or on a phone: one choice for the whole site, kept on this device. */
   function way(w) {
     root.dataset.way = w; $$('.switch button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.way === w); });

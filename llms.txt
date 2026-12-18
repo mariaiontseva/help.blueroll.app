@@ -41,6 +41,7 @@ Published by Blueroll. The guides distinguish product instructions from UK food 
 
 ## Inspections and HACCP
 
+- [What to show the inspector](https://help.blueroll.app/inspections-and-haccp/show-the-inspector/): Share a link to your HACCP Plan with the last 28 days of records. The inspector opens it without logging in.
 - [Fill in your HACCP Pack](https://help.blueroll.app/inspections-and-haccp/haccp-pack/): Answer plain questions about your kitchen, about 15 minutes. Blueroll fills in most of the pack from them.
 - [Record an incident or a complaint](https://help.blueroll.app/inspections-and-haccp/incidents-and-complaints/): Write what happened and how serious it was. Once it is dealt with, add a note and mark it resolved.
 - [Keep certificates in one place](https://help.blueroll.app/inspections-and-haccp/certificates-and-documents/): Upload certificates, insurance and contracts with their expiry dates. The ones running out come first.
