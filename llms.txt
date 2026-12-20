@@ -50,15 +50,15 @@ Published by Blueroll. The guides distinguish product instructions from UK food 
 ## Food safety law
 
 - [When to register a food business](https://help.blueroll.app/food-safety-law/register-a-food-business/): Most food businesses must register each site with its council at least 28 days before trading.
-- [When to review your HACCP plan](https://help.blueroll.app/food-safety-law/haccp-review/): Have food safety procedures based on HACCP in place before you start handling food.
-- [How often to check food temperatures](https://help.blueroll.app/food-safety-law/temperature-checks/): In England, Wales and Northern Ireland, hold food covered by the rules at 8 °C or below when cold and 63 °C or above when hot.
-- [How often to clean a commercial kitchen](https://help.blueroll.app/food-safety-law/cleaning-and-disinfection/): Set a cleaning schedule.
-- [When food handlers need hygiene training](https://help.blueroll.app/food-safety-law/food-hygiene-training/): Give food handlers training, instruction and supervision suited to their work.
-- [When a food handler can return after illness](https://help.blueroll.app/food-safety-law/food-handler-illness/): Keep staff with diarrhoea or vomiting away from open food.
-- [When to give allergen information for loose food](https://help.blueroll.app/food-safety-law/allergen-information-loose-food/): Make accurate information about the 14 regulated allergens available before orders are placed.
-- [When to label food packed for direct sale](https://help.blueroll.app/food-safety-law/ppds-labelling/): For in-person sales, give the food name and, where required, the full ingredients list with allergens emphasised.
-- [What supplier traceability records you need](https://help.blueroll.app/food-safety-law/supplier-traceability/): Keep records that identify who supplied your food and which businesses you supplied.
-- [How often to check a food business for pests](https://help.blueroll.app/food-safety-law/pest-control/): Check the premises regularly and look for signs of pests on deliveries.
+- [When to review your HACCP plan](https://help.blueroll.app/food-safety-law/haccp-review/): Have food safety procedures in place before you start.
+- [When to check temperatures during a shift](https://help.blueroll.app/food-safety-law/temperature-checks/): For fridges and chilled displays, FSA Safer Food, Better Business recommends at least one check a day, starting at opening.
+- [When to disinfect food contact equipment](https://help.blueroll.app/food-safety-law/cleaning-and-disinfection/): Clean and, where necessary, disinfect food contact equipment often enough to prevent contamination.
+- [When food handlers need hygiene training](https://help.blueroll.app/food-safety-law/food-hygiene-training/): Train or instruct food handlers in hygiene and supervise them in a way that suits their work.
+- [When a food handler can return after illness](https://help.blueroll.app/food-safety-law/food-handler-illness/): Ask staff to report diarrhoea or vomiting straight away.
+- [When to give allergen information for loose food](https://help.blueroll.app/food-safety-law/allergen-information-loose-food/): Make accurate information about the 14 regulated allergens available before customers buy loose food.
+- [What to check when a PPDS recipe changes](https://help.blueroll.app/food-safety-law/ppds-labelling/): When a recipe or ingredient changes, check the supplier details and update the PPDS label before offering the affected packs.
+- [What supplier traceability records you need](https://help.blueroll.app/food-safety-law/supplier-traceability/): Keep records of who supplied your food and which businesses you supplied.
+- [What to do if you find pests in a food business](https://help.blueroll.app/food-safety-law/pest-control/): If you see signs of an infestation, call a pest contractor immediately.
 - [When to withdraw or recall unsafe food](https://help.blueroll.app/food-safety-law/food-withdrawals-and-recalls/): Stop using or selling suspect food.
 
 ## Price and account

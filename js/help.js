@@ -92,6 +92,21 @@
     updateMotion();
   }
 
+  $$('.law-note').forEach(function (box) {
+    if (!navigator.clipboard) return;
+    var note = $('[data-law-note]', box);
+    var copy = $('.law-note-copy', box);
+    var status = $('.law-note-status', box);
+    copy.hidden = false;
+    copy.addEventListener('click', function () {
+      navigator.clipboard.writeText(note.textContent).then(function () {
+        status.textContent = 'Copied.';
+      }, function () {
+        status.textContent = 'Select the example to copy it.';
+      });
+    });
+  });
+
   /* What does your fridge say: the reading lights up its row in the table and gives the words for the diary. */
   var read = $('.read:not([data-for])');
   if (read) {

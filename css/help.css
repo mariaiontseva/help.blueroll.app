@@ -241,51 +241,54 @@ button, input { font: inherit; color: inherit; }
 .guide-sources svg { width: 14px; height: 14px; rotate: 90deg; }
 .art .guide-header .answer { margin-top: 14px; }
 .law-card {
-  --card-ink: #15382f; --card-copy: #33463c; --card-rule: #bfcbbd;
-  padding: clamp(18px, 4vw, 34px); border: 1px solid #d1d8cc; border-radius: 12px; background: #f8f7ef;
-  color: var(--card-copy);
+  --card-ink: #15382f;
+  --card-rule: #c6d2c1;
+  padding: clamp(20px, 4vw, 34px);
+  background: #f1f5ed;
+  color: #33463c;
 }
-.law-card-lead { padding: 2px 0 20px; border-bottom: 1px solid var(--card-rule); }
 .law-card .law-card-label {
-  margin: 0 0 7px; color: #41584b; font-size: 15px; line-height: 1.3; font-weight: 600;
+  margin: 0 0 7px;
+  color: #41584b;
+  font-size: 15px;
+  font-weight: 600;
 }
 .law-card .law-card-key {
-  margin: 0; color: var(--card-ink); font-size: clamp(31px, 5.3vw, 48px); line-height: 1.08; font-weight: 600;
-  letter-spacing: -.037em; text-wrap: balance;
+  margin: 0;
+  color: var(--card-ink);
+  font-size: clamp(28px, 5.3vw, 44px);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -.033em;
 }
 .law-card .law-card-summary {
-  max-width: 52ch; margin: 12px 0 0; font-size: clamp(16px, 2.4vw, 20px); line-height: 1.43; font-weight: 400;
+  max-width: 50ch;
+  margin: 10px 0 0;
+  font-size: clamp(16px, 2.4vw, 20px);
+  line-height: 1.4;
 }
-.law-card-steps {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px; list-style: none; padding: 0; margin: 16px 0 0;
+.law-card-steps { margin: 20px 0 0; padding: 0; list-style: none; }
+.law-card-steps li {
+  display: grid;
+  grid-template-columns: minmax(125px, 1fr) minmax(0, 2.4fr);
+  gap: 6px 16px;
+  margin: 0;
+  padding: 10px 0;
+  border-top: 1px solid var(--card-rule);
 }
-.law-card-steps li { min-width: 0; margin: 0; }
-.law-card-steps b { display: block; margin: 0 0 5px; color: var(--card-ink); font-size: 16px; font-weight: 600; line-height: 1.25; }
-.law-card-steps span { display: block; font-size: 15px; font-weight: 400; line-height: 1.45; }
-.law-card[data-layout="sequence"] .law-card-steps li {
-  position: relative; border-top: 2px solid #94b299; padding-top: 11px;
-}
-.law-card[data-layout="sequence"] .law-card-steps li::before {
-  position: absolute; left: 0; top: -5px; width: 8px; height: 8px; border-radius: 50%; background: #35734e; content: "";
-}
-.law-card[data-layout="routine"] .law-card-steps { grid-template-columns: minmax(0, 1fr); gap: 0; }
-.law-card[data-layout="routine"] .law-card-steps li {
-  display: grid; grid-template-columns: minmax(105px, 2fr) minmax(0, 5fr); gap: 8px 14px;
-  padding: 9px 0; border-bottom: 1px solid #d6ded1;
-}
-.law-card[data-layout="routine"] .law-card-steps li:last-child { border-bottom: 0; }
-.law-card[data-layout="routine"] .law-card-steps b { margin: 0; }
-.law-card[data-layout="temperature"] .law-card-steps li, .law-card[data-layout="label"] .law-card-steps li {
-  padding: 9px 10px; border-radius: 7px; background: #edf1e7;
-}
-.law-card[data-layout="temperature"] .law-card-steps li:nth-child(2) { background: #f2eade; }
-.law-card[data-layout="label"] .law-card-lead { border-left: 3px solid #427252; padding-left: 16px; }
+.law-card-steps b { color: var(--card-ink); font-size: 16px; font-weight: 600; }
+.law-card-steps span { font-size: 16px; line-height: 1.42; }
 .art .law-figure { margin-top: 28px; }
+.law-note { margin-top: 14px; background: #f1f5ed; padding: 14px 18px; }
+.art .law-note p { margin: 0; }
+.law-note-copy {
+  min-height: 44px; margin-top: 12px; padding: 0 18px; border: 1px solid #cfd4d9; border-radius: 999px;
+  background: #fff; color: var(--ink); font-weight: 600; font-size: 15px; cursor: pointer;
+}
+.law-note-copy:hover { border-color: var(--ink); }
+.law-note-status { margin-left: .5em; font-size: .875em; }
 @media (max-width: 530px) {
-  .law-card-steps { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-  .law-card[data-layout="sequence"] .law-card-steps li { padding-top: 0; padding-left: 12px; border-top: 0; border-left: 2px solid #94b299; }
-  .law-card[data-layout="sequence"] .law-card-steps li::before { top: 3px; left: -5px; }
+  .law-card-steps li { grid-template-columns: 1fr; }
 }
 .art h2 { font-size: clamp(24px, 2.3vw, 29px); color: var(--guide-ink); font-weight: 600; line-height: 1.2; text-wrap: pretty; margin: 45px 0 0; }
 .art p { margin: 13px 0 0; } .art h2 + p { margin-top: 10px; } .art p strong, .art li strong, .art .plain b { color: var(--ink); font-weight: 600; }
