@@ -22,6 +22,7 @@ Published by Blueroll. The guides distinguish product instructions from UK food 
 
 - [Make an allergen matrix from your menu](https://help.blueroll.app/allergens-and-labels/allergen-matrix-from-menu/): Add your dishes and tick their allergens. The table of dishes against the 14 allergens is then ready to print.
 - [Import a menu or a recipe](https://help.blueroll.app/allergens-and-labels/import-a-menu/): Fill in our spreadsheet and upload it. Or send us a PDF or photos of the menu and we load it for you.
+- [Print Natasha's Law labels](https://help.blueroll.app/allergens-and-labels/natashas-law-labels/): Blueroll makes the label from your recipe, with allergens in bold. Print it on a label printer or an A4 sheet.
 - [Give guests an allergen menu by QR code](https://help.blueroll.app/allergens-and-labels/allergen-menu-qr-code/): Print the poster with the QR code. Guests scan it and see the allergens in every dish.
 
 ## Deliveries and suppliers

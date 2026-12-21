@@ -385,6 +385,18 @@
     cv.addEventListener('click', function () { navigator.clipboard.writeText('Before the inspection: ' + list.textContent).then(function () { cv.textContent = 'Copied'; }); });
   }
 
+  /* Does it need the label: two questions light up the row that applies. */
+  var pack = $('.read[data-for=ppds]');
+  if (pack) {
+    var pick = function (n) { return ($('input[name=' + n + ']:checked', pack) || {}).value; };
+    var sort = function () {
+      var when = pick('when'), where = pick('where'), key = where === 'other' ? 'other' : when === 'after' ? 'loose' : when && where === 'online' ? 'online' : when && where === 'here' ? 'ppds' : '';
+      $$('tbody tr', pack).forEach(function (r) { r.classList.toggle('on', r.dataset.k === key); });
+      pack.classList.toggle('asked', !!key);
+    };
+    $$('input[type=radio]', pack).forEach(function (x) { x.addEventListener('change', sort); });
+  }
+
   /* On a computer or on a phone: one choice for the whole site, kept on this device. */
   function way(w) {
     root.dataset.way = w; $$('.switch button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.way === w); });
