@@ -487,7 +487,7 @@
       var o = sn('open'), c = sn('shut'), any = o !== null || c !== null; o = o || 0; c = c || 0;
       sites.classList.toggle('asked', any); $('.diary', sites).classList.toggle('on', any);
       $$('tbody tr', sites).forEach(function (r) { r.classList.toggle('on', any && ((r.dataset.k === 'self' && o > 0 && o <= 3) || (r.dataset.k === 'ask' && o > 3) || (r.dataset.k === 'off' && c > 0))); });
-      if (any) $('.diary span', sites).textContent = o + ' open site' + (o === 1 ? '' : 's') + ': £' + (o * 24.99).toFixed(2) + ' a month.' + (c ? ' ' + c + ' archived: £0, records kept.' : '');
+      if (any) $('.diary span', sites).textContent = o + ' open site' + (o === 1 ? '' : 's') + ': £' + (o === 2 ? 49.99 : o === 3 ? 74.99 : o * 24.99).toFixed(2) + ' a month.' + (c ? ' ' + c + ' archived: £0, records kept.' : '');
     };
     $$('input', sites).forEach(function (x) { x.addEventListener('input', bill); });
   }
