@@ -124,6 +124,22 @@
     copy.addEventListener('click', function () { navigator.clipboard.writeText(words.textContent).then(function () { copy.textContent = 'Copied'; }); });
   }
 
+  /* When must it be in the fridge: the time it came off the heat gives the times to beat and the line for the diary. */
+  var cool = $('.read[data-for=cooling]');
+  if (cool) {
+    var off = $('input[type=time]', cool), cdiary = $('.diary', cool), cwords = $('.diary span', cool), ccopy = $('.diary button', cool);
+    var at = function (m) { m = (m + 1440) % 1440; var h = Math.floor(m / 60), n = m % 60; return (h < 10 ? '0' : '') + h + ':' + (n < 10 ? '0' : '') + n; };
+    var time = function () {
+      var p = /^(\d{1,2}):(\d{2})/.exec(off.value || ''), m = p ? +p[1] * 60 + +p[2] : null, ok = m !== null;
+      $$('tbody tr', cool).forEach(function (r) { r.classList.toggle('on', ok && (r.dataset.k === 'ours' || r.dataset.k === 'ni')); });
+      $('[data-k=ours] .by', cool).textContent = ok ? ', by ' + at(m + 90) : ''; $('[data-k=ni] .by', cool).textContent = ok ? ', by ' + at(m + 120) : '';
+      cool.classList.toggle('asked', ok); cdiary.classList.toggle('on', ok); ccopy.textContent = 'Copy';
+      cwords.textContent = ok ? 'Off the heat at ' + at(m) + '. In the fridge at 8 °C or below by ' + at(m + 90) + '.' : '';
+    };
+    off.addEventListener('input', time); time();
+    ccopy.addEventListener('click', function () { navigator.clipboard.writeText(cwords.textContent).then(function () { ccopy.textContent = 'Copied'; }); });
+  }
+
   /* What is at your door: the temperature and the ticks light up their rows and give two texts, for the diary and for the supplier. */
   var inv = $('.read[data-for=invite]');
   if (inv) {

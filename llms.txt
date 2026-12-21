@@ -16,6 +16,7 @@ Published by Blueroll. The guides distinguish product instructions from UK food 
 - [Fridge above 8 °C: what to do](https://help.blueroll.app/temperatures/fridge-above-8-degrees/): Above 8 °C for more than four hours, throw the food away. For less, move it somewhere cold.
 - [Set up fridge and freezer checks](https://help.blueroll.app/temperatures/fridge-and-freezer-checks/): Name your fridges and freezers once. Each gets its own line in the daily check, with its own range.
 - [Cooking, reheating and hot holding limits](https://help.blueroll.app/temperatures/cooking-reheating-hot-holding/): Cook to 75 °C and keep hot food at 63 °C or above. Reheat to 75 °C, or 82 °C in Scotland.
+- [Record food cooling down](https://help.blueroll.app/temperatures/cooling-food/): Take the first reading, choose Finish later, and add the second one when the food has cooled.
 - [Connect a Wi-Fi temperature logger](https://help.blueroll.app/temperatures/wifi-loggers/): Add the logger in Settings, Thermometers. Its readings then arrive by themselves.
 
 ## Allergens and labels
